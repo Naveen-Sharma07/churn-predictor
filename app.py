@@ -13,6 +13,39 @@ def load_model():
     return joblib.load("model.joblib")
 
 
+@st.cache_data
+def typical_customer():
+    df = pd.read_csv("data/churn.csv")
+    typical = df.mode().iloc[0].to_dict()
+    typical["tenure"] = float(df["tenure"].median())
+    typical["MonthlyCharges"] = float(df["MonthlyCharges"].median())
+    return typical
+
+
+def explain(customer, score):
+    typical = typical_customer()
+    columns = ["Contract", "tenure", "MonthlyCharges", "PaymentMethod",
+               "PaperlessBilling", "SeniorCitizen", "Partner", "Dependents"]
+    if customer["InternetService"] != "No":
+        columns += ["InternetService", "OnlineSecurity", "OnlineBackup",
+                    "DeviceProtection", "TechSupport", "StreamingTV", "StreamingMovies"]
+
+    effects = {}
+    for column in columns:
+        value = typical[column]
+        if value in ("No internet service", "No") and column == "InternetService":
+            continue
+        if value == "No internet service":
+            value = "No"
+        other = {**customer, column: value}
+        if column in ("tenure", "MonthlyCharges"):
+            other["TotalCharges"] = other["tenure"] * other["MonthlyCharges"]
+        if other[column] != customer[column]:
+            new = model.predict_proba(pd.DataFrame([other]))[0, 1]
+            effects[f"{column} = {customer[column]}"] = (score - new) * 100
+    return pd.Series(effects, dtype=float)
+
+
 model = load_model()
 v = {}
 
@@ -93,6 +126,17 @@ if st.button("🔍 Predict churn risk", type="primary", use_container_width=True
         st.subheader("Ideas to try")
         for idea in ideas:
             st.markdown(f"- {idea}")
+
+    st.subheader("Why this score?")
+    effects = explain(v, score)
+    effects = effects[effects.abs() >= 1].sort_values(key=abs, ascending=False).head(6)
+    if effects.empty:
+        st.write("No single detail changes the score by much.")
+    for name, points in effects.items():
+        arrow = "🔺 raises" if points > 0 else "🔻 lowers"
+        st.markdown(f"- **{name}** {arrow} the score by about {abs(points):.0f} points")
+    st.caption("Each detail is compared with a typical customer, one at a time. "
+               "The points don't add up to the score and don't show cause.")
 
 # ---------- Chatbot ----------
 st.divider()
