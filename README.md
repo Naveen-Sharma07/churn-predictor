@@ -44,3 +44,4 @@ To use the chatbot, set `$env:NVIDIA_API_KEY` before running the app.
 - Results come from a single train/test split.
 - Findings show patterns, not proven causes.
 - Retention suggestions are simple rules that have not been tested.
+- Upload a CSV to rank many customers by churn risk, and view model performance
