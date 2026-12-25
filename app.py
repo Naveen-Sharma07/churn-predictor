@@ -68,7 +68,7 @@ with billing:
     yes_no("Paperless billing", "PaperlessBilling", left)
     v["MonthlyCharges"] = right.number_input("Monthly charges", 0.0, 200.0, 70.0, 5.0)
     v["TotalCharges"] = st.number_input(
-        "Total charges", 0.0, 10000.0, float(v["tenure"] * v["MonthlyCharges"]), 50.0)
+        "Total charges", 0.0, 20000.0, float(v["tenure"] * v["MonthlyCharges"]), 50.0)
 
 st.divider()
 
