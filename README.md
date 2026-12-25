@@ -11,10 +11,6 @@ A Streamlit app that estimates how likely a telecom customer is to leave.
 
 **Live demo:** https://churn-predictor-hjy2mkjgajb3dyqgnpowrv.streamlit.app/
 
-## Features
-- Enter customer details and get a churn risk score
-- Simple retention suggestions for customers at high risk
-- Chatbot for questions about the customer (uses NVIDIA Nemotron)
 
 ## Data
 [Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) from Kaggle: 7,043 customers, 21 columns.
