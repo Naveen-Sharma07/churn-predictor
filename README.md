@@ -1,4 +1,10 @@
-[README.md](https://github.com/user-attachments/files/36833417/README.md)
+## Features
+- Enter customer details and get a churn risk score
+- See which details raise or lower the score
+- Upload a CSV to rank many customers by churn risk
+- View the confusion matrix and feature importance
+- Simple retention suggestions for customers at high risk
+- Chatbot for questions about the customer (uses NVIDIA Nemotron)
 # Customer Churn Predictor
 
 A Streamlit app that estimates how likely a telecom customer is to leave.
